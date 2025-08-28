@@ -1,0 +1,33 @@
+query DeliveryInput {
+  cart {
+    deliveryGroups {
+      deliveryOptions {
+        handle
+        title
+        cost {
+          amount
+          currencyCode
+        }
+      }
+      id
+    }
+    lines {
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+          currencyCode
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          id
+          title
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+  }
+}
